@@ -60,7 +60,7 @@ class PostAdmin(admin.ModelAdmin):
     )
     empty_value_display = '-пусто-'
     actions = [suspend_posts, resume_posts]
-    list_per_page = 15  # Пагинация таблиц в админке
+    list_per_page = 10  # Пагинация таблиц в админке
 
 
 @admin.register(Category)

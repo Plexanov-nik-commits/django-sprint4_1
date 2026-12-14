@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
+from django.utils import timezone
 
 from core.constants import FIELDS_MAX_LENGTH, STR_LENGTH
 from core.models import PublishedAndCreatedAt
@@ -41,9 +42,14 @@ class Post(PublishedAndCreatedAt):
     text = models.TextField('Текст')
     pub_date = models.DateTimeField(
         'Дата и время публикации',
+        default=timezone.now,
         help_text='Если установить дату и время в будущем — '
                   'можно делать отложенные публикации.'
     )
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
